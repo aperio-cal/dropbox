@@ -17,6 +17,7 @@
 
 use std::os::raw::{c_char, c_void};
 
+use adapter_dropbox::{DropboxAccountConfig, DropboxSyncAdapter};
 use base64::Engine as _;
 use plugin_sdk::plugin_core::abi::OpenInstanceResult;
 use plugin_sdk::plugin_core::ffi::PluginCallResult;
@@ -26,7 +27,6 @@ use plugin_sdk::{
     PluginInstance,
 };
 use serde::Deserialize;
-use sync_adapter_dropbox::{DropboxAccountConfig, DropboxSyncAdapter};
 use sync_core::{DeviceCursor, LogFile, LogFileName, MetaJson, Snapshot, SyncAdapter};
 
 plugin_sdk::sync_dispatch_helpers!(DropboxSyncAdapter);
@@ -289,10 +289,10 @@ async fn plugin_interactive_auth(args_json: String) -> Result<Vec<u8>, String> {
             let redirect_uri = args
                 .redirect_uri
                 .ok_or_else(|| "redirect_uri is required in the authorize phase".to_string())?;
-            let authz = sync_adapter_dropbox::oauth::authorize(
+            let authz = adapter_dropbox::oauth::authorize(
                 client_id,
                 &redirect_uri,
-                sync_adapter_dropbox::oauth::DROPBOX_AUTH_URL,
+                adapter_dropbox::oauth::DROPBOX_AUTH_URL,
             )
             .map_err(|e| format!("Dropbox authorize: {e}"))?;
             serde_json::to_vec(&authz).map_err(|e| format!("serialise authorize response: {e}"))
@@ -309,9 +309,9 @@ async fn plugin_interactive_auth(args_json: String) -> Result<Vec<u8>, String> {
                 .ok_or_else(|| "redirect_uri is required in the exchange phase".to_string())?;
             verify_oauth_state(args.state.as_deref(), args.returned_state.as_deref())?;
             let http = reqwest::Client::new();
-            let tokens = sync_adapter_dropbox::oauth::exchange_code(
+            let tokens = adapter_dropbox::oauth::exchange_code(
                 &http,
-                sync_adapter_dropbox::oauth::DROPBOX_TOKEN_URL,
+                adapter_dropbox::oauth::DROPBOX_TOKEN_URL,
                 client_id,
                 args.client_secret.trim(),
                 code.trim(),
@@ -327,10 +327,9 @@ async fn plugin_interactive_auth(args_json: String) -> Result<Vec<u8>, String> {
             // it can share one across many calls; for the one-shot OAuth dance we
             // just spin up a fresh one.
             let http = reqwest::Client::new();
-            let tokens =
-                sync_adapter_dropbox::oauth::run(client_id, args.client_secret.trim(), &http)
-                    .await
-                    .map_err(|e| format!("Dropbox OAuth: {e}"))?;
+            let tokens = adapter_dropbox::oauth::run(client_id, args.client_secret.trim(), &http)
+                .await
+                .map_err(|e| format!("Dropbox OAuth: {e}"))?;
             serde_json::to_vec(&tokens).map_err(|e| format!("serialise TokenSet: {e}"))
         }
         Some(other) => Err(format!("unknown interactive_auth phase: {other}")),

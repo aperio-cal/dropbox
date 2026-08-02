@@ -1,5 +1,5 @@
 [package]
-name = "sync-adapter-dropbox-cdylib"
+name = "adapter-dropbox-cdylib"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -13,7 +13,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 plugin-sdk.workspace = true
-sync-adapter-dropbox-plugin = { path = "../sync-adapter-dropbox-plugin" }
+adapter-dropbox-plugin = { path = "../adapter-dropbox-plugin" }
 
 [lints]
 workspace = true

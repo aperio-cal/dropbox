@@ -1,5 +1,5 @@
 [package]
-name = "sync-adapter-dropbox"
+name = "adapter-dropbox"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -24,7 +24,7 @@ tracing.workspace = true
 url = "2"
 
 # PKCE: SHA-256 challenge derivation + base64 / hex encoding of
-# the verifier + state nonce. Mirrors what cal-adapter-google
+# the verifier + state nonce. Mirrors what adapter-google
 # uses for its OAuth dance.
 sha2 = "0.10"
 hex = "0.4"

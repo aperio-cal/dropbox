@@ -1,5 +1,5 @@
 [package]
-name = "sync-adapter-dropbox-plugin"
+name = "adapter-dropbox-plugin"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -13,7 +13,7 @@ crate-type = ["rlib"]
 
 [dependencies]
 plugin-sdk.workspace = true
-sync-adapter-dropbox = { path = "../sync-adapter-dropbox" }
+adapter-dropbox = { path = "../adapter-dropbox" }
 sync-core.workspace = true
 
 serde.workspace = true

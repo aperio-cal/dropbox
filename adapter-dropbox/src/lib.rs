@@ -88,7 +88,7 @@ pub use oauth::{TokenSet, DROPBOX_AUTH_URL, DROPBOX_TOKEN_URL};
 // ─────────────────────────────────────────────────────────────────
 
 /// Persisted, non-secret Dropbox configuration. Mirrors
-/// `cal-adapter-google`'s shape — client_id + client_secret
+/// `adapter-google`'s shape — client_id + client_secret
 /// come from the user's own app registration, the base path is
 /// the folder inside their Dropbox that holds the dataset.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]

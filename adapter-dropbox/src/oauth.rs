@@ -1,6 +1,6 @@
 //! OAuth 2.0 PKCE flow for Dropbox's desktop-app model.
 //!
-//! Mirrors `cal-adapter-google`'s `auth.rs` — same loopback
+//! Mirrors `adapter-google`'s `auth.rs` — same loopback
 //! redirect pattern, same PKCE primitives. Differences worth
 //! noting:
 //!
@@ -408,7 +408,7 @@ async fn parse_token_response(
 
 /// Mini in-house urlencoded body builder — avoids pulling in
 /// the `serde_urlencoded` crate as a direct dependency for one
-/// call. Mirrors the same helper in cal-adapter-google's
+/// call. Mirrors the same helper in adapter-google's
 /// auth.rs.
 mod serde_urlencoded {
     pub fn to_string(pairs: &[(&str, &str)]) -> Result<String, std::fmt::Error> {
